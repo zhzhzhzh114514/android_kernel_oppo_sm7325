@@ -72,7 +72,6 @@ jobs:
           chmod +x syscall_hook_patches.sh
           bash syscall_hook_patches.sh
           #patch fgetpriority
-          cd kernel/msm-5.4
           if ! grep -q "fgetpriority" "drivers/Kconfig"; then
             git clone https://github.com/aerath-stuff/fgetpriority.git fgetpriority
             ln -sfn ../fgetpriority/kernel drivers/fgetpriority
@@ -84,12 +83,10 @@ jobs:
             echo "[-] Kernel has been embedded in fgetpriority, Skipped."
           fi
           #patch nomount
-          cd kernel/msm-5.4
           curl https://raw.githubusercontent.com/maxsteeel/nomount/refs/heads/master/kernel/setup.sh | bash -s
           echo "CONFIG_NOMOUNT=y" >> ./arch/arm64/configs/shit_defconfig
           echo "[+] Patched NoMount for your kernel successfully."
           #patch rekernel
-          cd kernel/msm-5.4
           if grep -q "cgroup_task_frozen" "kernel/cgroup.c" || grep -q "cgroup_task_frozen" "kernel/cgroup/cgroup.c"; then
             cp /tmp/Patches/Rekernel/rekernel_patches.sh ./
             bash rekernel_patches.sh
