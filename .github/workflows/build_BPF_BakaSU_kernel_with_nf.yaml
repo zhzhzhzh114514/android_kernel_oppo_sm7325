@@ -67,6 +67,10 @@ jobs:
           export ARCH="arm64"
           export SUBARCH="arm64"
           cd kernel/msm-5.4
+          curl -LSs "https://raw.githubusercontent.com/Baka-SU/BakaSU/main/kernel/setup.sh" | bash
+          curl -LSs "https://raw.githubusercontent.com/JackA1ltman/NonGKI_Kernel_Build_2nd/mainline/Patches/syscall_hook_patches.sh" -o syscall_hook_patches.sh
+          chmod +x syscall_hook_patches.sh
+          bash syscall_hook_patches.sh
           #patch fgetpriority
           cd kernel/msm-5.4
           if ! grep -q "fgetpriority" "drivers/Kconfig"; then
@@ -79,13 +83,11 @@ jobs:
           else
             echo "[-] Kernel has been embedded in fgetpriority, Skipped."
           fi
-          
           #patch nomount
           cd kernel/msm-5.4
           curl https://raw.githubusercontent.com/maxsteeel/nomount/refs/heads/master/kernel/setup.sh | bash -s
           echo "CONFIG_NOMOUNT=y" >> ./arch/arm64/configs/shit_defconfig
           echo "[+] Patched NoMount for your kernel successfully."
-          
           #patch rekernel
           cd kernel/msm-5.4
           if grep -q "cgroup_task_frozen" "kernel/cgroup.c" || grep -q "cgroup_task_frozen" "kernel/cgroup/cgroup.c"; then
@@ -99,10 +101,6 @@ jobs:
             echo "[-] Kernel's Cgroup is detected to be missing the specified function, please enable Re:Kernel after porting the full Cgroup V2."
             false
           fi
-          curl -LSs "https://raw.githubusercontent.com/Baka-SU/BakaSU/main/kernel/setup.sh" | bash
-          curl -LSs "https://raw.githubusercontent.com/JackA1ltman/NonGKI_Kernel_Build_2nd/mainline/Patches/syscall_hook_patches.sh" -o syscall_hook_patches.sh
-          chmod +x syscall_hook_patches.sh
-          bash syscall_hook_patches.sh
           
           # Fuck -dirty
           git config user.email "github-actions[bot]@users.noreply.github.com"
